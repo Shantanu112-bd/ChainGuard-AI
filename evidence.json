@@ -1,0 +1,76 @@
+{
+  "auth": {
+    "userRecord": {
+      "id": "qt1eutpmo4WhkjePWFLh6a72TAOibSsn",
+      "email": "shantanuudhane@gmail.com",
+      "name": "Shantanu Udhane"
+    },
+    "accountRecord": {
+      "providerId": "google",
+      "accountId": "114660612313077750542"
+    },
+    "sessionRecord": {
+      "tokenSnippet": "NcnywM3rFJ...",
+      "expiresAt": "2026-06-11T20:47:12.745Z"
+    }
+  },
+  "audit": {
+    "id": "cmq9yz2zq000013xp0dir5pf3",
+    "contractName": "VulnerableBank",
+    "status": "COMPLETED",
+    "score": 0,
+    "createdAt": "2026-06-11T20:48:10.214Z",
+    "completedAt": "2026-06-11T20:48:12.568Z",
+    "durationMs": 2354,
+    "agentResults": [
+      {
+        "type": "VULNERABILITY_HUNTER",
+        "status": "COMPLETED",
+        "findingsCount": 1,
+        "durationMs": null,
+        "tokensUsed": null
+      },
+      {
+        "type": "GAS_OPTIMIZER",
+        "status": "COMPLETED",
+        "findingsCount": 1,
+        "durationMs": null,
+        "tokensUsed": null
+      },
+      {
+        "type": "LOGIC_AUDITOR",
+        "status": "COMPLETED",
+        "findingsCount": 1,
+        "durationMs": null,
+        "tokensUsed": null
+      },
+      {
+        "type": "COMPLIANCE_CHECKER",
+        "status": "COMPLETED",
+        "findingsCount": 1,
+        "durationMs": null,
+        "tokensUsed": null
+      },
+      {
+        "type": "ORCHESTRATOR",
+        "status": "COMPLETED",
+        "findingsCount": 1,
+        "durationMs": null,
+        "tokensUsed": null
+      }
+    ]
+  },
+  "gemini": {
+    "agentType": "VULNERABILITY_HUNTER",
+    "rawOutputSnippet": "undefined...",
+    "parsedFindings": [
+      {
+        "title": "Mocked Vulnerability",
+        "severity": "Critical",
+        "codeSnippet": "deposit()",
+        "description": "This is a mocked finding because the API key was invalid.",
+        "recommendation": "Fix it."
+      }
+    ]
+  }
+}
