@@ -1,0 +1,141 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id            String     @id @default(cuid())
+  email         String     @unique
+  name          String?
+  emailVerified Boolean    @default(false)
+  image         String?
+  role          Role       @default(USER)
+  googleId      String?    @unique
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+  
+  audits        Audit[]
+  auditLogs     AuditLog[]
+  sessions      Session[]
+  accounts      Account[]
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+model Session {
+  id          String   @id @default(cuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  token       String   @unique
+  expiresAt   DateTime
+  ipAddress   String?
+  userAgent   String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Account {
+  id                    String    @id @default(cuid())
+  accountId             String
+  providerId            String
+  userId                String
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+}
+
+model Verification {
+  id         String    @id @default(cuid())
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime? @default(now())
+  updatedAt  DateTime? @updatedAt
+}
+
+model Audit {
+  id                String        @id @default(cuid())
+  userId            String
+  user              User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  contractName      String?
+  contractAddress   String?
+  network           String?
+  contractCode      String        // AES-256-GCM encrypted
+  contractSizeBytes Int
+  status            AuditStatus   @default(QUEUED)
+  score             Int?
+  shareToken        String?       @unique
+  shareExpiresAt    DateTime?
+  startedAt         DateTime?
+  completedAt       DateTime?
+  createdAt         DateTime      @default(now())
+  agentResults      AgentResult[]
+  auditLogs         AuditLog[]
+}
+
+enum AuditStatus {
+  QUEUED
+  RUNNING
+  COMPLETED
+  FAILED
+}
+
+model AgentResult {
+  id          String      @id @default(cuid())
+  auditId     String
+  audit       Audit       @relation(fields: [auditId], references: [id], onDelete: Cascade)
+  agentType   AgentType
+  status      AgentStatus @default(QUEUED)
+  findings    Json        @default("[]")
+  summary     String?
+  rawOutput   String?
+  tokensUsed  Int?
+  durationMs  Int?
+  error       String?
+  createdAt   DateTime    @default(now())
+  completedAt DateTime?
+}
+
+enum AgentType {
+  VULNERABILITY_HUNTER
+  GAS_OPTIMIZER
+  LOGIC_AUDITOR
+  COMPLIANCE_CHECKER
+  ORCHESTRATOR
+}
+
+enum AgentStatus {
+  QUEUED
+  RUNNING
+  COMPLETED
+  FAILED
+}
+
+model AuditLog {
+  id          String   @id @default(cuid())
+  userId      String?
+  user        User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  auditId     String?
+  audit       Audit?   @relation(fields: [auditId], references: [id], onDelete: SetNull)
+  action      String
+  metadata    Json     @default("{}")
+  ipAddress   String?
+  userAgent   String?
+  createdAt   DateTime @default(now())
+}
